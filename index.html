@@ -3,341 +3,349 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trắc Nghiệm Môi Trường và Tài Nguyên</title>
+    <title>Ôn Tập Tổng Hợp: Môi Trường - BĐKH - QLMT</title>
     <style>
         :root {
             --primary-color: #2c3e50;
             --secondary-color: #27ae60;
-            --bg-color: #f4f7f6;
+            --accent-color: #e67e22;
+            --bg-color: #f0f2f5;
             --text-color: #333;
         }
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
             margin: 0;
-            padding: 20px;
+            padding: 10px;
         }
 
         .container {
-            max-width: 800px;
-            margin: 0 auto;
+            max-width: 900px;
+            margin: 20px auto;
             background: #fff;
-            padding: 30px;
+            padding: 25px;
             border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
         }
 
         h1 {
             text-align: center;
             color: var(--primary-color);
-            border-bottom: 2px solid var(--secondary-color);
+            border-bottom: 3px solid var(--secondary-color);
             padding-bottom: 10px;
+            font-size: 1.5rem;
         }
 
-        .quiz-info {
+        .quiz-header {
             display: flex;
             justify-content: space-between;
+            align-items: center;
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
             margin-bottom: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #eee;
+        }
+
+        .chapter-tag {
+            background: var(--primary-color);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
             font-weight: bold;
         }
 
-        .question {
-            margin-bottom: 25px;
+        .question-box {
             display: none;
+            animation: fadeIn 0.3s ease-in-out;
         }
 
-        .question.active {
+        .question-box.active {
             display: block;
         }
 
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
         .question-text {
-            font-size: 1.2rem;
-            margin-bottom: 15px;
+            font-size: 1.15rem;
             font-weight: 600;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            color: #1a2a3a;
+            white-space: pre-line;
         }
 
-        .options {
+        .options-list {
             display: grid;
-            gap: 10px;
+            gap: 12px;
         }
 
-        .option-btn {
-            background: #f8f9fa;
-            border: 2px solid #dee2e6;
-            padding: 12px 20px;
-            border-radius: 8px;
+        .option {
+            padding: 15px;
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
             cursor: pointer;
-            text-align: left;
             transition: all 0.2s;
+            background: #fff;
             font-size: 1rem;
         }
 
-        .option-btn:hover {
-            background: #e9ecef;
+        .option:hover {
             border-color: var(--secondary-color);
+            background: #f9fffb;
         }
 
-        .option-btn.selected {
-            background: var(--secondary-color);
+        .option.selected {
+            background-color: var(--secondary-color);
             color: white;
             border-color: var(--secondary-color);
         }
 
-        .controls {
+        .nav-controls {
+            margin-top: 30px;
             display: flex;
             justify-content: space-between;
-            margin-top: 30px;
+            gap: 15px;
         }
 
-        button.nav-btn {
-            background-color: var(--primary-color);
-            color: white;
+        button {
+            padding: 12px 25px;
             border: none;
-            padding: 10px 25px;
-            border-radius: 5px;
+            border-radius: 8px;
             cursor: pointer;
+            font-weight: bold;
             font-size: 1rem;
+            transition: 0.3s;
         }
 
-        button.nav-btn:disabled {
-            background-color: #ccc;
-            cursor: not-allowed;
-        }
+        .btn-prev { background: #95a5a6; color: white; }
+        .btn-next { background: var(--primary-color); color: white; flex-grow: 1; }
+        .btn-submit { background: #e74c3c; color: white; display: none; flex-grow: 1; }
 
-        #result-area {
+        button:disabled { background: #d5dbdb; cursor: not-allowed; }
+
+        #result-screen {
             display: none;
             text-align: center;
+            padding: 40px 20px;
         }
 
-        .score {
-            font-size: 2rem;
-            color: var(--secondary-color);
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 10px solid var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            font-size: 2.2rem;
             font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        .jump-container {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        select {
+            padding: 5px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>TRẮC NGHIỆM MÔI TRƯỜNG & TÀI NGUYÊN</h1>
+    <h1>NGÂN HÀNG CÂU HỎI ÔN TẬP TỔNG HỢP</h1>
     
-    <div id="quiz-area">
-        <div class="quiz-info">
-            <span id="question-number">Câu hỏi: 1 / 15</span>
-            <span id="timer">Điểm: 0</span>
+    <div id="quiz-screen">
+        <div class="quiz-header">
+            <div>
+                <span id="chapter-label" class="chapter-tag">Chương 1</span>
+                <div id="progress-text" style="margin-top: 5px; font-weight: bold; color: #7f8c8d;">Câu 1 / 0</div>
+            </div>
+            <div id="score-text" style="text-align: right; color: var(--secondary-color); font-weight: bold;">Tiến độ: 0%</div>
         </div>
 
         <div id="questions-container">
             </div>
 
-        <div class="controls">
-            <button class="nav-btn" id="prev-btn" onclick="changeQuestion(-1)" disabled>Quay lại</button>
-            <button class="nav-btn" id="next-btn" onclick="changeQuestion(1)">Tiếp theo</button>
-            <button class="nav-btn" id="submit-btn" onclick="showResults()" style="display:none; background-color: var(--secondary-color);">Nộp bài</button>
+        <div class="nav-controls">
+            <button class="btn-prev" id="prev-btn" onclick="moveQuestion(-1)" disabled>Quay lại</button>
+            <button class="btn-next" id="next-btn" onclick="moveQuestion(1)">Câu tiếp theo</button>
+            <button class="btn-submit" id="submit-btn" onclick="showResult()">Nộp bài & Xem kết quả</button>
+        </div>
+        
+        <div class="jump-container">
+            Đi đến: 
+            <select id="jump-select" onchange="jumpToQuestion(this.value)"></select>
         </div>
     </div>
 
-    <div id="result-area">
-        <h2>Kết Quả Của Bạn</h2>
-        <div class="score" id="final-score">0 / 0</div>
-        <p id="feedback"></p>
-        <button class="nav-btn" onclick="location.reload()">Làm lại</button>
+    <div id="result-screen">
+        <h2>KẾT QUẢ ÔN TẬP</h2>
+        <div class="score-circle" id="final-score">0/0</div>
+        <p id="feedback-msg" style="font-size: 1.2rem; color: #34495e; margin-bottom: 30px;"></p>
+        <button class="btn-next" onclick="location.reload()">Làm lại từ đầu</button>
     </div>
 </div>
 
 <script>
-    // Dữ liệu câu hỏi trích xuất từ tài liệu [cite: 385, 393, 395, 418, 443, 471]
-    const quizData = [
-        {
-            question: "Theo Luật BVMT 2020, môi trường bao gồm các yếu tố vật chất nào?",
-            options: [
-                "Tự nhiên và nhân tạo",
-                "Kinh tế và xã hội",
-                "Hữu sinh và vô sinh",
-                "Sinh vật và con người"
-            ],
-            answer: 0
-        },
-        {
-            question: "Thứ tự giảm dần hàm lượng các khí chủ yếu trong khí quyển là:",
-            options: [
-                "Nitơ > Oxy > Argon > Carbon Dioxide",
-                "Oxy > Carbondioxide > Nitơ > Argon",
-                "Argon > Nitơ > Carbon Dioxide > Oxy",
-                "Nitơ > Oxy > Carbon Dioxide > Argon"
-            ],
-            answer: 0
-        },
-        {
-            question: "Các tầng của khí quyển được sắp xếp theo thứ tự từ mặt đất lên cao là:",
-            options: [
-                "Đối lưu, trung lưu, bình lưu, nhiệt, ngoài",
-                "Đối lưu, bình lưu, nhiệt, trung lưu, ngoài",
-                "Đối lưu, bình lưu, trung lưu, nhiệt, ngoài",
-                "Đối lưu, trung lưu, nhiệt, bình lưu, ngoài"
-            ],
-            answer: 2
-        },
-        {
-            question: "Tầng khí quyển nào tập trung hầu hết hơi nước và các hiện tượng thời tiết?",
-            options: ["Trung lưu", "Tầng nhiệt", "Bình lưu", "Đối lưu"],
-            answer: 3
-        },
-        {
-            question: "Lớp Ozone bảo vệ Trái đất nằm ở tầng nào?",
-            options: ["Trung lưu", "Tầng nhiệt", "Bình lưu", "Đối lưu"],
-            answer: 2
-        },
-        {
-            question: "Sắp xếp theo thứ tự TĂNG DẦN nhu cầu sử dụng nước cho các hoạt động?",
-            options: [
-                "Sinh hoạt, nông nghiệp, công nghiệp",
-                "Công nghiệp, sinh hoạt, nông nghiệp",
-                "Sinh hoạt, công nghiệp, nông nghiệp",
-                "Công nghiệp, nông nghiệp, sinh hoạt"
-            ],
-            answer: 2
-        },
-        {
-            question: "Công ước BASEL (1989) liên quan đến vấn đề gì?",
-            options: [
-                "Bảo vệ tầng Ozone",
-                "Vận chuyển chất thải nguy hại qua biên giới",
-                "Đa dạng sinh học",
-                "Biến đổi khí hậu"
-            ],
-            answer: 1
-        },
-        {
-            question: "Tên viết tắt của Tổ chức Quốc tế về Bảo tồn Thiên nhiên là:",
-            options: ["WWF", "FAO", "WHO", "IPCC"],
-            answer: 0
-        },
-        {
-            question: "Loại tài nguyên nào sau đây có khả năng tái tạo?",
-            options: [
-                "Nhiên liệu hóa thạch, đất, không khí",
-                "Khoáng kim loại, khoáng phi kim",
-                "Không khí, đất, nước, sinh vật",
-                "Than đá, dầu khí, sức gió"
-            ],
-            answer: 2
-        },
-        {
-            question: "Công thức I = P.C.T trong đó P đại diện cho yếu tố nào?",
-            options: ["Mức tiêu thụ", "Công nghệ", "Dân số", "Tác động môi trường"],
-            answer: 2
-        },
-        {
-            question: "Theo Luật Đất đai 2013, đất đai phân theo mục đích sử dụng bao gồm:",
-            options: [
-                "Nhóm đất nông nghiệp và phi nông nghiệp",
-                "Nhóm đất nông nghiệp, phi nông nghiệp và đất chưa sử dụng",
-                "Nhóm đất trồng cây và đất ở",
-                "Nhóm đất đô thị và nông thôn"
-            ],
-            answer: 1
-        },
-        {
-            question: "Nghị định thư Montreal (1987) được ký kết nhằm mục đích gì?",
-            options: [
-                "Cắt giảm khí nhà kính",
-                "Kiểm soát các chất ô nhiễm hữu cơ",
-                "Bảo vệ tầng Ozone (cắt giảm ODS)",
-                "Bảo vệ chim di cư"
-            ],
-            answer: 2
-        },
-        {
-            question: "Bảo tồn nội vi (bảo tồn nguyên vị) là gì?",
-            options: [
-                "Bảo tồn trong điều kiện tự nhiên",
-                "Bảo tồn trong điều kiện nhân tạo (vườn thú, thảo cầm viên)",
-                "Bảo tồn thông qua lưu giữ gen",
-                "Tất cả đều đúng"
-            ],
-            answer: 0
-        },
-        {
-            question: "Ngày Môi trường Thế giới hàng năm là ngày nào?",
-            options: ["22/03", "23/03", "05/06", "16/09"],
-            answer: 2
-        },
-        {
-            question: "Ngày Khí tượng Thế giới hàng năm là ngày nào?",
-            options: ["22/03", "23/03", "05/06", "16/09"],
-            answer: 1
-        }
+    const questions = [
+        // --- CHƯƠNG 1 (Rút gọn tiêu biểu) ---
+        { chapter: 1, q: "Theo Luật BVMT 2020, 'Môi trường bao gồm các yếu tố vật chất (1)…... và (2)…… quan hệ mật thiết với nhau...'", options: ["(1) hữu sinh, (2) vô sinh", "(1) tự nhiên, (2) nhân tạo", "(1) vật lý, (2) hóa học", "(1) kinh tế, (2) xã hội"], ans: 1 },
+        { chapter: 1, q: "Thành phần cơ bản của môi trường dựa theo đặc trưng bao gồm:", options: ["Khí quyển, thạch quyển, thuỷ quyển và sinh quyển", "Đất, nước, không khí", "Vô sinh và hữu sinh", "Nội vi và ngoại vi"], ans: 0 },
+        { chapter: 1, q: "Tầng Ozone nằm ở tầng nào của khí quyển?", options: ["Đối lưu", "Bình lưu", "Trung lưu", "Tầng nhiệt"], ans: 1 },
+
+        // --- CHƯƠNG 3 (Rút gọn tiêu biểu) ---
+        { chapter: 3, q: "Thông số dùng để đánh giá ô nhiễm HỮU CƠ nguồn nước là:", options: ["pH", "DO, BOD, COD", "Độ cứng", "Ecoli"], ans: 1 },
+        { chapter: 3, q: "Nhận diện nguồn gây ô nhiễm không khí TỰ NHIÊN:", options: ["Giao thông vận tải", "Sản xuất công nghiệp", "Núi lửa phun trào, bão bụi, cháy rừng tự nhiên", "Xử lý rác thải"], ans: 2 },
+
+        // --- CHƯƠNG 4 (BĐKH) ---
+        { chapter: 4, q: "IPCC là tên viết tắt của tổ chức nào?", options: ["Tổ chức Khí tượng Thế giới", "Chương trình Môi trường Liên Hợp Quốc", "Ủy ban Liên chính phủ về Biến đổi khí hậu", "Ủy ban Kinh tế Xã hội"], ans: 2 },
+        { chapter: 4, q: "Loại khí nhà kính có tỷ lệ đóng góp cao nhất vào hiệu ứng nhà kính toàn cầu là:", options: ["CH4", "N2O", "CO2", "CFCs"], ans: 2 },
+        { chapter: 4, q: "Thích ứng với BĐKH là hoạt động nhằm (1)... với tác động của BĐKH và (2)... phát thải KNK.", options: ["(1) thích ứng, (2) giảm nhẹ", "(1) đối phó, (2) tăng cường", "(1) chấp nhận, (2) bỏ qua", "(1) loại bỏ, (2) kiểm soát"], ans: 0 },
+
+        // --- CHƯƠNG 5 (Cấu phần & Mục tiêu PTBV - NEW) ---
+        { chapter: 5, q: "Nối cột các trụ cột PTBV:\n1. KINH TẾ | 2. XÃ HỘI | 3. MÔI TRƯỜNG\n(a. Tiến bộ, công bằng; b. Tăng trưởng kinh tế; c. Quản lý tài nguyên)", options: ["1a - 2b - 3c", "1b - 2a - 3c", "1a - 2c - 3b", "1b - 2c - 3a"], ans: 1 },
+        { chapter: 5, q: "Giao thoa giữa KINH TẾ - MÔI TRƯỜNG trong PTBV cần đảm bảo tính:", options: ["Tính công bằng (Thương mại công bằng)", "Tính chống chịu (Sức khỏe an toàn)", "Tính khả thi (Hiệu quả tài nguyên, tín chỉ Carbon)", "Tính nhân văn"], ans: 2 },
+        { chapter: 5, q: "Năm 2015, LHQ thay thế Mục tiêu Thiên niên kỷ bằng bao nhiêu mục tiêu PTBV (SDG)?", options: ["10 mục tiêu - 100 chỉ tiêu", "15 mục tiêu - 150 chỉ tiêu", "17 mục tiêu - 169 chỉ tiêu", "20 mục tiêu - 200 chỉ tiêu"], ans: 2 },
+        { chapter: 5, q: "Đâu là 4 mục tiêu SDG liên quan trực tiếp đến MÔI TRƯỜNG?", options: ["Mục tiêu 1, 2, 3, 4", "Mục tiêu 6, 7, 13, 14, 15", "Mục tiêu 8, 9, 10, 12", "Mục tiêu 5, 11, 16, 17"], ans: 1 },
+        { chapter: 5, q: "Khung cam kết PTBV được thiết lập theo 5 yếu tố (5P). Hãy điền khuyết: (1)..., Hành tinh, (3)..., Hòa bình, Đối tác.", options: ["(1) Động vật, (3) Tiền bạc", "(1) Con người, (3) Thịnh vượng", "(1) Công nghệ, (3) Phát triển", "(1) Giáo dục, (3) Môi trường"], ans: 1 },
+
+        // --- CHƯƠNG 6 (QUẢN LÝ MÔI TRƯỜNG - NEW) ---
+        { chapter: 6, q: "Quản lý môi trường (QLMT) là tổng hợp các biện pháp nhằm bảo vệ (1)... và (2)... KTXH.", options: ["(1) Sức khỏe, (2) Lợi nhuận", "(1) Chất lượng môi trường sống, (2) Phát triển bền vững", "(1) Tài nguyên thiên nhiên, (2) Tăng trưởng kinh tế", "(1) Đa dạng sinh học, (2) Công nghiệp hóa"], ans: 1 },
+        { chapter: 6, q: "Nguyên tắc 'Người gây ô nhiễm phải chi trả tổn thất và chi phí xử lý' là:", options: ["Nguyên tắc phòng ngừa", "Nguyên tắc quản lý tổng hợp", "Nguyên tắc người gây ô nhiễm phải trả tiền (PPP)", "Nguyên tắc công bằng"], ans: 2 },
+        { chapter: 6, q: "Nguyên tắc 'Ưu tiên phòng chống, ngăn ngừa tai biến hơn việc xử lý phục hồi' là:", options: ["Nguyên tắc PPP", "Nguyên tắc phòng ngừa", "Nguyên tắc hợp tác", "Nguyên tắc PTBV"], ans: 1 },
+        { chapter: 6, q: "Chu trình thực hành điển hình áp dụng cho QLMT là:", options: ["Lên kế hoạch -> Thực hiện -> Đánh giá & Điều chỉnh", "Xử lý -> Thu gom -> Tiêu hủy", "Luật pháp -> Kinh tế -> Giáo dục", "Khai thác -> Sử dụng -> Tái chế"], ans: 0 },
+        { chapter: 6, q: "Các văn bản luật quốc gia, chiến lược, kế hoạch BVMT thuộc nhóm công cụ nào?", options: ["Công cụ kinh tế", "Công cụ pháp lý (mệnh lệnh và kiểm soát - CAC)", "Công cụ kỹ thuật", "Công cụ truyền thông"], ans: 1 },
+        { chapter: 6, q: "Công cụ pháp lý (CAC) có 02 đặc điểm quan trọng và ưu việt là:", options: ["Tự nguyện và hỗ trợ", "Giám sát và cưỡng chế", "Thuế và phí", "Khuyến khích và giáo dục"], ans: 1 },
+        { chapter: 6, q: "Đâu là một NHƯỢC ĐIỂM của công cụ kinh tế trong QLMT?", options: ["Tăng hiệu quả chi phí", "Khuyến khích đổi mới công nghệ", "Hệ thống giám sát và thực thi thường phức tạp, đắt tiền", "Tạo nguồn thu cho chính phủ"], ans: 2 },
+        { chapter: 6, q: "Các công cụ: Phí người sử dụng, Thuế, Ký quỹ - Hoàn trả thuộc nhóm:", options: ["Công cụ kinh tế có tạo ra nguồn thu", "Công cụ pháp lý trực tiếp", "Công cụ giáo dục cộng đồng", "Công cụ kỹ thuật quản lý"], ans: 0 },
+        { chapter: 6, q: "Thứ tự các bước để đạt mục tiêu truyền thông là:", options: ["Nhận thức -> Quan tâm -> Thái độ -> Hành vi -> Tập quán", "Thái độ -> Nhận thức -> Quan tâm -> Tập quán -> Hành vi", "Hành vi -> Thái độ -> Quan tâm -> Nhận thức", "Quan tâm -> Nhận thức -> Hành vi -> Thái độ"], ans: 0 },
+        { chapter: 6, q: "Trình tự thực hiện EMS (Hệ thống QLMT) của một tổ chức theo chu trình PDCA là:", options: ["Plan -> Do -> Check -> Act", "Policy -> Plan -> Do -> Check -> Act", "Check -> Plan -> Do -> Act", "Do -> Check -> Plan -> Act"], ans: 1 },
+        { chapter: 6, q: "Bộ Tiêu chuẩn quốc tế về Hệ thống Quản lý Môi trường là:", options: ["ISO 9000", "ISO 14000 (ISO 14001)", "ISO 45000", "HSE"], ans: 1 },
+        { chapter: 6, q: "Hệ thống quản lý Sức khỏe, An toàn và Môi trường viết tắt là:", options: ["EMS", "OHSMS", "HSE", "ISO 50001"], ans: 2 },
+        { chapter: 6, q: "Giai đoạn 'Thiết lập mục tiêu, chỉ tiêu và chương trình QLMT' thuộc bước nào của EMS?", options: ["Hoạch định chính sách", "Lập kế hoạch", "Thực hiện và điều hành", "Kiểm tra và khắc phục"], ans: 1 }
     ];
 
-    let currentQuestion = 0;
-    let userAnswers = new Array(quizData.length).fill(null);
-
-    const qContainer = document.getElementById('questions-container');
-    const qNumberLabel = document.getElementById('question-number');
+    let currentIndex = 0;
+    let userAnswers = new Array(questions.length).fill(null);
 
     function initQuiz() {
-        quizData.forEach((data, index) => {
-            const qDiv = document.createElement('div');
-            qDiv.className = `question ${index === 0 ? 'active' : ''}`;
-            qDiv.id = `q-${index}`;
+        const container = document.getElementById('questions-container');
+        const jumpSelect = document.getElementById('jump-select');
+        
+        questions.forEach((item, index) => {
+            const div = document.createElement('div');
+            div.className = `question-box ${index === 0 ? 'active' : ''}`;
+            div.id = `qbox-${index}`;
 
             let optionsHtml = '';
-            data.options.forEach((opt, optIdx) => {
-                optionsHtml += `<button class="option-btn" onclick="selectOption(${index}, ${optIdx})">${String.fromCharCode(65 + optIdx)}. ${opt}</button>`;
+            item.options.forEach((opt, optIdx) => {
+                optionsHtml += `
+                    <div class="option" onclick="selectOption(${index}, ${optIdx})" id="opt-${index}-${optIdx}">
+                        <strong>${String.fromCharCode(65 + optIdx)}.</strong> ${opt}
+                    </div>
+                `;
             });
 
-            qDiv.innerHTML = `
-                <div class="question-text">${index + 1}. ${data.question}</div>
-                <div class="options">${optionsHtml}</div>
+            div.innerHTML = `
+                <div class="question-text">${index + 1}. ${item.q}</div>
+                <div class="options-list">${optionsHtml}</div>
             `;
-            qContainer.appendChild(qDiv);
+            container.appendChild(div);
+
+            const optSel = document.createElement('option');
+            optSel.value = index;
+            optSel.text = `Câu ${index + 1} (Ch ${item.chapter})`;
+            jumpSelect.appendChild(optSel);
         });
+        updateHeader();
     }
 
     function selectOption(qIdx, optIdx) {
         userAnswers[qIdx] = optIdx;
-        const options = document.querySelectorAll(`#q-${qIdx} .option-btn`);
-        options.forEach((btn, i) => {
-            btn.classList.toggle('selected', i === optIdx);
-        });
+        const options = document.querySelectorAll(`#qbox-${qIdx} .option`);
+        options.forEach(el => el.classList.remove('selected'));
+        document.getElementById(`opt-${qIdx}-${optIdx}`).classList.add('selected');
+        
+        const answeredCount = userAnswers.filter(a => a !== null).length;
+        const percent = Math.round((answeredCount / questions.length) * 100);
+        document.getElementById('score-text').innerText = `Tiến độ: ${percent}%`;
     }
 
-    function changeQuestion(step) {
-        document.getElementById(`q-${currentQuestion}`).classList.remove('active');
-        currentQuestion += step;
-        document.getElementById(`q-${currentQuestion}`).classList.add('active');
+    function updateHeader() {
+        const currentQ = questions[currentIndex];
+        document.getElementById('chapter-label').innerText = `Chương ${currentQ.chapter}`;
+        document.getElementById('progress-text').innerText = `Câu ${currentIndex + 1} / ${questions.length}`;
+        document.getElementById('jump-select').value = currentIndex;
+    }
 
-        qNumberLabel.innerText = `Câu hỏi: ${currentQuestion + 1} / ${quizData.length}`;
+    function moveQuestion(step) {
+        document.getElementById(`qbox-${currentIndex}`).classList.remove('active');
+        currentIndex += step;
+        document.getElementById(`qbox-${currentIndex}`).classList.add('active');
+
+        document.getElementById('prev-btn').disabled = currentIndex === 0;
         
-        document.getElementById('prev-btn').disabled = currentQuestion === 0;
-        
-        if (currentQuestion === quizData.length - 1) {
+        if (currentIndex === questions.length - 1) {
             document.getElementById('next-btn').style.display = 'none';
             document.getElementById('submit-btn').style.display = 'block';
         } else {
             document.getElementById('next-btn').style.display = 'block';
             document.getElementById('submit-btn').style.display = 'none';
         }
+        updateHeader();
     }
 
-    function showResults() {
-        let score = 0;
+    function jumpToQuestion(index) {
+        document.getElementById(`qbox-${currentIndex}`).classList.remove('active');
+        currentIndex = parseInt(index);
+        document.getElementById(`qbox-${currentIndex}`).classList.add('active');
+        
+        document.getElementById('prev-btn').disabled = currentIndex === 0;
+        if (currentIndex === questions.length - 1) {
+            document.getElementById('next-btn').style.display = 'none';
+            document.getElementById('submit-btn').style.display = 'block';
+        } else {
+            document.getElementById('next-btn').style.display = 'block';
+            document.getElementById('submit-btn').style.display = 'none';
+        }
+        updateHeader();
+    }
+
+    function showResult() {
+        let correct = 0;
+        let unanswered = 0;
         userAnswers.forEach((ans, i) => {
-            if (ans === quizData[i].answer) score++;
+            if (ans === null) unanswered++;
+            else if (ans === questions[i].ans) correct++;
         });
 
-        document.getElementById('quiz-area').style.display = 'none';
-        document.getElementById('result-area').style.display = 'block';
-        document.getElementById('final-score').innerText = `${score} / ${quizData.length}`;
+        document.getElementById('quiz-screen').style.display = 'none';
+        document.getElementById('result-screen').style.display = 'block';
         
-        const feedback = document.getElementById('feedback');
-        if (score === quizData.length) feedback.innerText = "Xuất sắc! Bạn đã nắm vững kiến thức.";
-        else if (score >= quizData.length / 2) feedback.innerText = "Khá tốt! Hãy ôn lại các câu sai nhé.";
-        else feedback.innerText = "Bạn cần đọc kỹ lại tài liệu chương 1.";
+        document.getElementById('final-score').innerText = `${correct}/${questions.length}`;
+        const feedback = document.getElementById('feedback-msg');
+        const scorePct = (correct / questions.length) * 100;
+
+        if (scorePct >= 90) feedback.innerText = "Tuyệt vời! Bạn đã nắm vững toàn bộ kiến thức.";
+        else if (scorePct >= 70) feedback.innerText = "Khá tốt! Hãy xem lại các câu sai để đạt điểm tối đa.";
+        else feedback.innerText = "Bạn cần ôn tập kỹ hơn các chương 5 và 6.";
     }
 
     initQuiz();
